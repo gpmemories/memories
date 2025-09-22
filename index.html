@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday My Love!</title>
+    <title>Happy Birthday Priyanshi! 💖</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* Base Styles */
@@ -204,6 +204,7 @@
             opacity: 0;
             transform: translateY(20px);
             position: relative;
+            cursor: pointer;
         }
         
         .photo-card.visible {
@@ -440,10 +441,81 @@
             justify-content: center;
             opacity: 0;
             transition: opacity 0.3s;
+            z-index: 2;
         }
         
         .photo-card:hover .delete-btn {
             opacity: 1;
+        }
+        
+        /* Photo Preview Modal */
+        .photo-preview-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .photo-preview-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .photo-preview-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .photo-preview-info {
+            position: absolute;
+            bottom: -60px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .close-preview {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            color: #d46a92;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Permanent Memory Badge */
+        .permanent-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(45deg, #ff6b9d, #d46a92);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
         }
         
         /* Empty State */
@@ -528,34 +600,6 @@
             opacity: 0;
         }
         
-        /* Back to Welcome Button */
-        .back-btn {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            background: rgba(255, 255, 255, 0.8);
-            border: none;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            cursor: pointer;
-            z-index: 100;
-            transition: transform 0.3s;
-        }
-        
-        .back-btn:hover {
-            transform: scale(1.1);
-        }
-        
-        .back-btn i {
-            font-size: 20px;
-            color: #d46a92;
-        }
-        
         /* Mobile Responsiveness */
         @media (max-width: 768px) {
             .envelope {
@@ -583,12 +627,12 @@
                 grid-template-columns: 1fr;
             }
             
-            .music-player, .back-btn, .data-btn {
+            .music-player, .data-btn {
                 width: 45px;
                 height: 45px;
             }
             
-            .music-player i, .back-btn i, .data-btn i {
+            .music-player i, .data-btn i {
                 font-size: 20px;
             }
             
@@ -601,6 +645,10 @@
                 left: 10px;
                 bottom: 10px;
                 gap: 5px;
+            }
+            
+            .photo-preview-content {
+                max-width: 95%;
             }
         }
         
@@ -637,15 +685,15 @@
     <!-- Welcome Page -->
     <div id="welcome-page">
         <div class="envelope">
-            <h1>For My Beautiful Girlfriend 💖</h1>
+            <h1>For My Priyanshi 💖</h1>
             <p>A special message is waiting for you...</p>
             
             <div class="letter-content">
-                <p>My Dearest,</p>
-                <p>On this very special day, I wanted to create something that shows just how much you mean to me. Every moment with you is a treasure.</p>
+                <p>My Dearest Priyanshi,</p>
+                <p>On this very special day, I wanted to create something that shows just how much you mean to me.</p>
                 <p><strong>Note:</strong> Your photos are stored in your browser and will persist when you revisit this page.</p>
                 <p>With all my love,</p>
-                <p>Your forever admirer ❤️</p>
+                <p>Your Gaurav ❤️</p>
             </div>
             
             <button class="open-btn" id="openWebsite">
@@ -702,11 +750,25 @@
             </div>
         </div>
         
+        <!-- Photo Preview Modal -->
+        <div class="photo-preview-modal" id="photoPreviewModal">
+            <div class="photo-preview-content">
+                <button class="close-preview" id="closePreview">
+                    <i class="fas fa-times"></i>
+                </button>
+                <img class="photo-preview-img" id="previewImage" src="" alt="Preview">
+                <div class="photo-preview-info">
+                    <div id="previewDate"></div>
+                    <div id="previewDescription"></div>
+                </div>
+            </div>
+        </div>
+        
         <div class="container">
             <!-- Header -->
             <header>
-                <h1>Happy Birthday, My Love! 💖</h1>
-                <p class="subtitle">Celebrating the most amazing person in my life</p>
+                <h1>Happy Birthday, Priyanshi! 💖</h1>
+                <p class="subtitle">From Your Gaurav - Celebrating the most amazing person in my life</p>
             </header>
             
             <!-- Upload Section -->
@@ -722,17 +784,19 @@
             <section class="photos-section">
                 <h2 class="section-title">Our Beautiful Memories</h2>
                 <div class="photos-grid" id="photosGrid">
-                    <!-- Empty state will be shown here -->
+                    <!-- Photos will be loaded here -->
                 </div>
             </section>
             
             <!-- Message Section -->
             <section class="message-section" id="messageSection">
                 <div class="birthday-message">
-                    Happy Birthday meri jaan! 🥰🎂💖<br>
-                    Every moment with you is magical, and I promise to make more beautiful memories with you.
+                    Happy Birthday Meri Jaan Priyanshi! 🥰🎂💖<br>
+                    Mai tumhare saath tha, hu aur hamesha rahunga...<br>
+                    Koi bhi situation ho, kuch bhi ho jaye<br>
+                    Tumhare saath hamesha rahunga main 💕
                 </div>
-                <div class="signature">Love you forever!</div>
+                <div class="signature">Tumhara Gaurav ❤️</div>
             </section>
         </div>
     </div>
@@ -740,11 +804,45 @@
     <!-- Audio Element -->
     <audio id="birthdaySong" loop>
         <!-- Replace with your song file -->
-        <source src="birthday-song.mp3" type="audio/mpeg">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
         Your browser does not support the audio element.
     </audio>
 
     <script>
+        // Permanent Memories - Yeh 5 memories hamesha rahengi
+        const permanentMemories = [
+            {
+                src: "https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                date: "January 15, 2023",
+                description: "Our first date - I knew then you were special ❤️",
+                permanent: true
+            },
+            {
+                src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                date: "March 22, 2023",
+                description: "That amazing trip where I realized you're my everything 💕",
+                permanent: true
+            },
+            {
+                src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                date: "June 10, 2023",
+                description: "Celebrating our first anniversary - Best day of my life 🥰",
+                permanent: true
+            },
+            {
+                src: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                date: "August 5, 2023",
+                description: "Your smile that lights up my world every single day ✨",
+                permanent: true
+            },
+            {
+                src: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                date: "December 25, 2023",
+                description: "First Christmas together - You made it magical! 🎄",
+                permanent: true
+            }
+        ];
+
         // DOM Elements
         const welcomePage = document.getElementById('welcome-page');
         const mainWebsite = document.getElementById('main-website');
@@ -766,12 +864,19 @@
         const exportDataBtn = document.getElementById('exportData');
         const importBtn = document.getElementById('importBtn');
         const importData = document.getElementById('importData');
+        const photoPreviewModal = document.getElementById('photoPreviewModal');
+        const closePreview = document.getElementById('closePreview');
+        const previewImage = document.getElementById('previewImage');
+        const previewDate = document.getElementById('previewDate');
+        const previewDescription = document.getElementById('previewDescription');
 
         // Store uploaded photos
         let uploadedPhotos = [];
 
         // Initialize the page
         document.addEventListener('DOMContentLoaded', function() {
+            console.log("Page loaded successfully!");
+            
             // Set today's date as default
             const today = new Date().toISOString().split('T')[0];
             photoDate.value = today;
@@ -786,6 +891,10 @@
             exportDataBtn.addEventListener('click', exportData);
             importBtn.addEventListener('click', () => importData.click());
             importData.addEventListener('change', importDataHandler);
+            closePreview.addEventListener('click', closePhotoPreview);
+            
+            // Test button click
+            console.log("Open button element:", openWebsiteBtn);
             
             // Load saved photos from localStorage
             loadSavedPhotos();
@@ -802,6 +911,8 @@
 
         // Open main website with animation
         function openMainWebsite() {
+            console.log("Open button clicked!");
+            
             // Animate the welcome page out
             welcomePage.style.transform = 'translateY(-100%)';
             welcomePage.style.opacity = '0';
@@ -816,7 +927,9 @@
                     mainWebsite.style.opacity = '1';
                     
                     // Auto-play music after user interaction
-                    birthdaySong.play().catch(error => {
+                    birthdaySong.play().then(() => {
+                        console.log("Music started playing");
+                    }).catch(error => {
                         console.log("Autoplay prevented. User interaction required.");
                     });
                 }, 300);
@@ -879,7 +992,8 @@
                     src: e.target.result,
                     date: formatDate(date),
                     description: description,
-                    timestamp: new Date().getTime()
+                    timestamp: new Date().getTime(),
+                    permanent: false
                 };
                 
                 uploadedPhotos.push(newPhoto);
@@ -904,15 +1018,14 @@
             const savedPhotos = localStorage.getItem('birthdayMemories');
             if (savedPhotos) {
                 uploadedPhotos = JSON.parse(savedPhotos);
-                renderPhotos();
-            } else {
-                showEmptyState();
             }
+            renderPhotos();
         }
 
-        // Save photos to localStorage
+        // Save photos to localStorage (only non-permanent ones)
         function saveToLocalStorage() {
-            localStorage.setItem('birthdayMemories', JSON.stringify(uploadedPhotos));
+            const photosToSave = uploadedPhotos.filter(photo => !photo.permanent);
+            localStorage.setItem('birthdayMemories', JSON.stringify(photosToSave));
         }
 
         // Show empty state
@@ -928,27 +1041,42 @@
 
         // Render photos in the grid
         function renderPhotos() {
-            if (uploadedPhotos.length === 0) {
+            // Combine permanent memories with uploaded ones
+            const allPhotos = [...permanentMemories, ...uploadedPhotos.filter(photo => !photo.permanent)];
+            
+            if (allPhotos.length === 0) {
                 showEmptyState();
                 return;
             }
             
             photosGrid.innerHTML = '';
             
-            uploadedPhotos.forEach((photo, index) => {
+            allPhotos.forEach((photo, index) => {
                 const photoCard = document.createElement('div');
                 photoCard.className = 'photo-card';
                 
+                // Add permanent badge if it's a permanent memory
+                const permanentBadge = photo.permanent ? 
+                    `<div class="permanent-badge">💖 Permanent Memory</div>` : '';
+                
                 photoCard.innerHTML = `
+                    ${permanentBadge}
                     <img src="${photo.src}" alt="Memory ${index + 1}" class="photo-img">
-                    <button class="delete-btn" data-index="${index}">
+                    ${!photo.permanent ? `<button class="delete-btn" data-index="${index}">
                         <i class="fas fa-trash"></i>
-                    </button>
+                    </button>` : ''}
                     <div class="photo-info">
                         <div class="photo-date">${photo.date}</div>
                         <div class="photo-desc">${photo.description}</div>
                     </div>
                 `;
+                
+                // Add click event for photo preview
+                photoCard.addEventListener('click', function(e) {
+                    if (!e.target.classList.contains('delete-btn') && !e.target.closest('.delete-btn')) {
+                        openPhotoPreview(photo);
+                    }
+                });
                 
                 photosGrid.appendChild(photoCard);
                 
@@ -958,19 +1086,36 @@
                 }, 200 * index);
             });
             
-            // Add delete event listeners
+            // Add delete event listeners for non-permanent photos
             document.querySelectorAll('.delete-btn').forEach(btn => {
                 btn.addEventListener('click', function(e) {
                     e.stopPropagation();
                     const index = parseInt(this.getAttribute('data-index'));
-                    deletePhoto(index);
+                    // Adjust index for permanent memories
+                    const actualIndex = index - permanentMemories.length;
+                    if (actualIndex >= 0) {
+                        deletePhoto(actualIndex);
+                    }
                 });
             });
             
             setupScrollAnimations();
         }
 
-        // Delete photo
+        // Open photo preview
+        function openPhotoPreview(photo) {
+            previewImage.src = photo.src;
+            previewDate.textContent = photo.date;
+            previewDescription.textContent = photo.description;
+            photoPreviewModal.style.display = 'flex';
+        }
+
+        // Close photo preview
+        function closePhotoPreview() {
+            photoPreviewModal.style.display = 'none';
+        }
+
+        // Delete photo (only non-permanent)
         function deletePhoto(index) {
             if (confirm('Are you sure you want to delete this memory?')) {
                 uploadedPhotos.splice(index, 1);
@@ -982,18 +1127,20 @@
 
         // Export data function
         function exportData() {
-            if (uploadedPhotos.length === 0) {
+            const allPhotos = [...permanentMemories, ...uploadedPhotos.filter(photo => !photo.permanent)];
+            
+            if (allPhotos.length === 0) {
                 alert('No memories to export!');
                 return;
             }
             
-            const dataStr = JSON.stringify(uploadedPhotos, null, 2);
+            const dataStr = JSON.stringify(allPhotos, null, 2);
             const dataBlob = new Blob([dataStr], {type: 'application/json'});
             
             const url = URL.createObjectURL(dataBlob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = 'birthday-memories.json';
+            link.download = 'priyanshi-birthday-memories.json';
             link.click();
             
             URL.revokeObjectURL(url);
@@ -1010,7 +1157,9 @@
                 try {
                     const importedData = JSON.parse(e.target.result);
                     if (Array.isArray(importedData)) {
-                        uploadedPhotos = importedData;
+                        // Filter out permanent memories from import
+                        const nonPermanentImported = importedData.filter(photo => !photo.permanent);
+                        uploadedPhotos = nonPermanentImported;
                         saveToLocalStorage();
                         renderPhotos();
                         showNotification('Memories imported successfully!');
@@ -1129,6 +1278,16 @@
                 };
             }
         }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === uploadModal) {
+                closeUploadModal();
+            }
+            if (event.target === photoPreviewModal) {
+                closePhotoPreview();
+            }
+        });
     </script>
 </body>
 </html>
